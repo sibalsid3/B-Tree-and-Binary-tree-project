@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binary Tree vs B-Tree — Disk Read Comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">B</div>
+        <h1>Tree Visualizer <span>Disk Read Comparison</span></h1>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="bst">1 Binary Tree</button>
+        <button class="tab-btn" data-tab="btree">2 B-Tree (t=2)</button>
+      </div>
+      <div class="queue-bar">
+        <span class="queue-label">Insert Queue</span>
+        <div class="queue-container" id="insert-queue"></div>
+        <button class="btn-add" id="btn-add-value" title="Add value">+</button>
+      </div>
+    </header>
+
+    <!-- Canvas area with overlapping canvases -->
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="bst-canvas" class="tree-canvas active"></canvas>
+      <canvas id="btree-canvas" class="tree-canvas"></canvas>
+
+      <!-- Disk reads badge -->
+      <div class="disk-reads-badge" id="disk-reads-badge">
+        <span id="disk-reads-label">DISKREADS</span> = <span id="disk-reads-count">0</span>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item" data-type="compare">
+          <div class="legend-dot compare"></div> Comparing
+        </div>
+        <div class="legend-item" data-type="split">
+          <div class="legend-dot split"></div> Splitting
+        </div>
+        <div class="legend-item" data-type="promote">
+          <div class="legend-dot promote"></div> Promoting
+        </div>
+        <div class="legend-item" data-type="insert">
+          <div class="legend-dot insert"></div> Inserted
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="step-info">
+        <div id="step-description">Loading simulation…</div>
+        <div id="step-detail"></div>
+      </div>
+      <div class="btn-group">
+        <button id="btn-reset"><span class="icon">↺</span> Reset</button>
+        <button id="btn-prev" disabled><span class="icon">◀</span> Prev</button>
+        <button id="btn-next"><span class="icon">▶</span> Next Step</button>
+        <button id="btn-play"><span class="icon">▶</span> Auto Play</button>
+      </div>
+      <div class="step-progress-area">
+        <div id="step-progress">—</div>
+        <div class="shortcuts">
+          <kbd>→</kbd> next &nbsp; <kbd>←</kbd> prev &nbsp;
+          <kbd>P</kbd> play &nbsp; <kbd>R</kbd> reset &nbsp;
+          <kbd>1</kbd> BST &nbsp; <kbd>2</kbd> B-Tree
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='renderer.js') }}"></script>
+  <script src="{{ url_for('static', filename='bst_renderer.js') }}"></script>
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
